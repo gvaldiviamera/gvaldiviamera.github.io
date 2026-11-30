@@ -47,11 +47,14 @@
     .js .section + .section { margin-top: 0; }
     .section-title, .subsection-title { font-size: 1.65rem; font-weight: 400; line-height: 1.3; margin: 0 0 24px; }
     .section-overview > p { max-width: 68ch; }
-    .overview-list { list-style: none; margin: 26px 0 0; padding: 0; }
-    .overview-list li { border-top: 1px solid var(--border); padding: 15px 0; }
-    .overview-list li:last-child { border-bottom: 1px solid var(--border); }
-    .overview-list a { font-size: 1.1rem; }
-    .overview-list p { font-size: .94rem; color: var(--text-muted); margin: 3px 0 0; }
+    .disclosure-heading { margin: 0; border-top: 1px solid var(--border); font-size: 1.1rem; font-weight: 400; line-height: 1.4; }
+    .section-overview + .disclosure-heading { margin-top: 26px; }
+    .disclosure-toggle { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 2px 0; scroll-margin-top: 16px; }
+    .disclosure-toggle[aria-expanded="true"] .nav-chevron { transform: rotate(45deg); }
+    .disclosure-description { color: var(--text-muted); font-size: .94rem; margin: 3px 0 15px; }
+    [data-route] { padding: 7px 0 20px; }
+    .section > .disclosure-description:last-child, .section > [data-route]:last-child { border-bottom: 0; }
+    @media (max-width: 680px) { .disclosure-toggle { padding-top: 13px; } }
 
     .home-layout { display: grid; grid-template-columns: minmax(150px, 205px) minmax(0, 1fr); gap: 28px; align-items: start; }
     .profile-photo { display: block; width: 100%; max-width: 205px; height: auto; border: 1px solid var(--border); border-radius: 2px; }
@@ -139,22 +142,22 @@
           <li class="nav-group">
             <a class="nav-heading" href="#research" aria-expanded="true" aria-controls="nav-research">Research<span class="nav-chevron" aria-hidden="true"></span></a>
             <ul class="nav-children" id="nav-research">
-              <li><a href="#articles">Articles</a></li>
-              <li><a href="#presentations">Presentations</a></li>
+              <li><a href="#articles" aria-expanded="true" aria-controls="articles">Articles</a></li>
+              <li><a href="#presentations" aria-expanded="true" aria-controls="presentations">Presentations</a></li>
             </ul>
           </li>
           <li class="nav-group">
             <a class="nav-heading" href="#physics-resources" aria-expanded="true" aria-controls="nav-physics-resources">Physics Resources<span class="nav-chevron" aria-hidden="true"></span></a>
             <ul class="nav-children" id="nav-physics-resources">
-              <li><a href="#study-programs">Study Programs</a></li>
-              <li><a href="#lecture-notes">Lecture Notes</a></li>
+              <li><a href="#study-programs" aria-expanded="true" aria-controls="study-programs">Study Programs</a></li>
+              <li><a href="#lecture-notes" aria-expanded="true" aria-controls="lecture-notes">Lecture Notes</a></li>
             </ul>
           </li>
           <li class="nav-group">
             <a class="nav-heading" href="#the-real-world" aria-expanded="true" aria-controls="nav-the-real-world">The Real World<span class="nav-chevron" aria-hidden="true"></span></a>
             <ul class="nav-children" id="nav-the-real-world">
-              <li><a href="#writings">Writings</a></li>
-              <li><a href="#photographs">Photographs</a></li>
+              <li><a href="#writings" aria-expanded="true" aria-controls="writings">Writings</a></li>
+              <li><a href="#photographs" aria-expanded="true" aria-controls="photographs">Photographs</a></li>
             </ul>
           </li>
           <li class="nav-group">
@@ -213,17 +216,13 @@
     <section id="research" class="section">
       <div class="section-overview" id="research-overview">
         <h1 class="section-title">Research</h1>
-        <p>My research spans theoretical condensed matter physics and quantum field theory.</p>
-        <p>In condensed matter physics, my work focuses on quantum many-body theory, topological quantum matter, and anomalous transport phenomena.</p>
-        <p>In quantum field theory, I investigate the emergence of thermality and information-theoretic structures in causally restricted domains, as well as their connections to gravitation and quantum gravity.</p>
-        <ul class="overview-list">
-          <li><a href="#articles">Articles</a><p>Published articles and preprints.</p></li>
-          <li><a href="#presentations">Presentations</a><p>Seminars, conference talks, and posters.</p></li>
-        </ul>
+        <p>My current research focuses on theoretical condensed matter physics, particularly quantum many-body theory, topological quantum matter, and anomalous transport phenomena. I am also interested in quantum field theory in causally restricted domains, with emphasis on the emergence of thermality, information-theoretic structures, and their connections to quantum gravity.</p>
+        
       </div>
 
-      <div id="articles" class="research-panel" data-route="articles">
-          <h1 class="subsection-title">Articles</h1>
+      <h2 class="disclosure-heading"><a class="disclosure-toggle" id="toggle-articles" href="#articles" aria-expanded="true" aria-controls="articles"><span>Articles</span><span class="nav-chevron" aria-hidden="true"></span></a></h2>
+        <p class="disclosure-description">Published articles and preprints.</p>
+        <div id="articles" class="research-panel" data-route="articles">
           <p class="author-order-note"><span class="author-order-star">*</span> Alphabetical author order.</p>
           <ul class="publication-list">
             <li>
@@ -306,8 +305,9 @@
           </ul>
       </div>
 
-      <div id="presentations" class="research-panel" data-route="presentations">
-          <h1 class="subsection-title">Presentations</h1>
+      <h2 class="disclosure-heading"><a class="disclosure-toggle" id="toggle-presentations" href="#presentations" aria-expanded="true" aria-controls="presentations"><span>Presentations</span><span class="nav-chevron" aria-hidden="true"></span></a></h2>
+        <p class="disclosure-description">Seminars, conference talks, and posters.</p>
+        <div id="presentations" class="research-panel" data-route="presentations">
           <ul class="talk-list">
             <li>
               <div class="item-title">Strange Metals and Black Holes: A Holographic Correspondence</div>
@@ -351,13 +351,11 @@
       <div class="section-overview" id="physics-resources-overview">
         <h1 class="section-title">Physics Resources</h1>
         <p>A collection of study programs and lecture notes on selected topics in theoretical physics.</p>
-        <ul class="overview-list">
-          <li><a href="#study-programs">Study Programs</a><p>Structured programs for the systematic study of theoretical physics.</p></li>
-          <li><a href="#lecture-notes">Lecture Notes</a><p>Notes on selected topics in theoretical physics.</p></li>
-        </ul>
+        
       </div>
-      <div id="study-programs" class="resource-panel" data-route="study-programs">
-        <h1 class="subsection-title">Study Programs</h1>
+      <h2 class="disclosure-heading"><a class="disclosure-toggle" id="toggle-study-programs" href="#study-programs" aria-expanded="true" aria-controls="study-programs"><span>Study Programs</span><span class="nav-chevron" aria-hidden="true"></span></a></h2>
+        <p class="disclosure-description">Structured programs for the systematic study of theoretical physics.</p>
+        <div id="study-programs" class="resource-panel" data-route="study-programs">
         <ul class="resource-list">
           <li>
             <div class="item-title">Introduction to Quantum Field Theory</div>
@@ -415,8 +413,9 @@
         </ul>
       </div>
 
-      <div id="lecture-notes" class="resource-panel" data-route="lecture-notes">
-        <h1 class="subsection-title">Lecture Notes</h1>
+      <h2 class="disclosure-heading"><a class="disclosure-toggle" id="toggle-lecture-notes" href="#lecture-notes" aria-expanded="true" aria-controls="lecture-notes"><span>Lecture Notes</span><span class="nav-chevron" aria-hidden="true"></span></a></h2>
+        <p class="disclosure-description">Notes on selected topics in theoretical physics.</p>
+        <div id="lecture-notes" class="resource-panel" data-route="lecture-notes">
         <p class="small">No lecture notes have been published yet.</p>
       </div>
     </section>
@@ -424,13 +423,11 @@
     <section id="the-real-world" class="section">
       <div class="section-overview" id="the-real-world-overview">
         <h1 class="section-title">The Real World</h1>
-        <ul class="overview-list">
-          <li><a href="#writings">Writings</a><p>Studies, essays, notes, and guides on various subjects.</p></li>
-          <li><a href="#photographs">Photographs</a><p>Moments along the way.</p></li>
-        </ul>
+        
       </div>
-      <div id="writings" class="elsewhere-panel" data-route="writings">
-        <h1 class="subsection-title">Writings</h1>
+      <h2 class="disclosure-heading"><a class="disclosure-toggle" id="toggle-writings" href="#writings" aria-expanded="true" aria-controls="writings"><span>Writings</span><span class="nav-chevron" aria-hidden="true"></span></a></h2>
+        <p class="disclosure-description">Studies, essays, notes, and guides on various subjects.</p>
+        <div id="writings" class="elsewhere-panel" data-route="writings">
         <ul class="elsewhere-list">
           <li>
             <div class="item-title">A Map for Listening to Classical Music</div>
@@ -443,9 +440,9 @@
         </ul>
       </div>
 
-      <div id="photographs" class="elsewhere-panel" data-route="photographs">
-        <h1 class="subsection-title">Photographs</h1>
-        <p>Moments along the way.</p>
+      <h2 class="disclosure-heading"><a class="disclosure-toggle" id="toggle-photographs" href="#photographs" aria-expanded="true" aria-controls="photographs"><span>Photographs</span><span class="nav-chevron" aria-hidden="true"></span></a></h2>
+        <p class="disclosure-description">Moments along the way.</p>
+        <div id="photographs" class="elsewhere-panel" data-route="photographs">
         <div class="photo-gallery" aria-label="Personal photograph gallery">
           <figure class="gallery-entry">
             <button class="gallery-item" type="button" data-full="images/gallery/full/trieste.jpg">
@@ -526,7 +523,7 @@
     const headings = [...document.querySelectorAll('.nav-heading')];
     const navLinks = [...document.querySelectorAll('.sidebar-nav a')];
     const panels = [...document.querySelectorAll('[data-route]')];
-    const overviews = [...document.querySelectorAll('.section-overview')];
+    const disclosureLinks = [...document.querySelectorAll('.disclosure-toggle')];
     const galleryItems = document.querySelectorAll('.gallery-item');
     const galleryLightbox = document.getElementById('gallery-lightbox');
     const galleryLightboxImage = document.getElementById('gallery-lightbox-image');
@@ -542,11 +539,11 @@
     }
 
     function updateMenu() {
+      const parent = routes[current];
       headings.forEach(link => {
         const group = link.hash.slice(1);
         const controls = link.getAttribute('aria-controls');
-        const parentActive = routes[current] === group && current !== group;
-        link.classList.toggle('is-parent-active', parentActive);
+        link.classList.toggle('is-parent-active', parent === group && current !== group);
         if (controls) {
           const open = expanded === group;
           link.setAttribute('aria-expanded', String(open));
@@ -554,52 +551,71 @@
         }
       });
       navLinks.forEach(link => {
-        if (link.hash.slice(1) === current) link.setAttribute('aria-current', 'page');
+        const target = link.hash.slice(1);
+        if (target === current || target === parent) link.setAttribute('aria-current', target === parent ? 'page' : 'location');
         else link.removeAttribute('aria-current');
+        if (routes[target] !== target) link.setAttribute('aria-expanded', String(current === target));
+      });
+      disclosureLinks.forEach(link => {
+        link.setAttribute('aria-expanded', String(link.hash.slice(1) === current));
       });
     }
 
-    function render(route, moveFocus = false) {
+    function render(route) {
       current = route;
       const parent = routes[route];
       expanded = parent;
       sections.forEach(section => { section.hidden = section.id !== parent; });
-      overviews.forEach(overview => { overview.hidden = overview.id !== route + '-overview'; });
       panels.forEach(panel => { panel.hidden = panel.dataset.route !== route; });
       updateMenu();
-      const label = navLinks.find(link => link.hash.slice(1) === route)?.textContent.trim();
-      document.title = route === 'home' ? 'Gustavo Valdivia-Mera' : label + ' | Gustavo Valdivia-Mera';
-      if (moveFocus) {
-        document.getElementById('main-content').focus({preventScroll:true});
-      }
-      window.scrollTo(0, 0);
+      const label = navLinks.find(link => link.hash.slice(1) === parent)?.textContent.trim();
+      document.title = parent === 'home' ? 'Gustavo Valdivia-Mera' : label + ' | Gustavo Valdivia-Mera';
+    }
+
+    function navigate(route) {
+      if (window.location.hash !== '#' + route) window.history.pushState(null, '', '#' + route);
+      render(route);
     }
 
     document.addEventListener('click', event => {
-      const link = event.target.closest('.nav-heading, .nav-children a, .overview-list a, .site-title a');
+      const link = event.target.closest('.nav-heading, .nav-children a, .disclosure-toggle, .site-title a');
       if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const target = link.hash.slice(1);
       if (!Object.hasOwn(routes, target)) return;
       event.preventDefault();
-      if (target === current && link.classList.contains('nav-heading') && link.hasAttribute('aria-controls')) {
-        expanded = expanded === target ? '' : target;
-        updateMenu();
+      const previousParent = routes[current];
+      const parent = routes[target];
+      const child = target !== parent;
+      if (child) {
+        const next = target === current ? parent : target;
+        navigate(next);
+        // Keep the section in place; reveal the matching heading only if needed.
+        document.getElementById('toggle-' + target).scrollIntoView({block:'nearest'});
         return;
       }
-      if (target !== current || window.location.hash !== '#' + target) {
-        window.history.pushState(null, '', '#' + target);
-        render(target, true);
-        if (window.matchMedia('(max-width: 680px)').matches && routes[target] !== target) {
-          document.getElementById('main-content').scrollIntoView({block:'start'});
-        }
+      if (target === previousParent && link.classList.contains('nav-heading') && link.hasAttribute('aria-controls')) {
+        const wasExpanded = expanded === target;
+        navigate(target);
+        if (wasExpanded) { expanded = ''; updateMenu(); }
+        return;
+      }
+      navigate(target);
+      if (previousParent !== target) {
+        document.getElementById('main-content').focus({preventScroll:true});
+        window.scrollTo(0, 0);
       }
     });
 
-    window.addEventListener('hashchange', () => {
+    function restoreRoute() {
       if (window.location.hash === '#main-content') return;
-      render(routeFromHash());
-    });
-    window.addEventListener('popstate', () => render(routeFromHash()));
+      const route = routeFromHash();
+      const changedParent = routes[route] !== routes[current];
+      render(route);
+      if (routes[route] !== route) document.getElementById('toggle-' + route).scrollIntoView({block:'nearest'});
+      else if (changedParent) window.scrollTo(0, 0);
+    }
+    window.addEventListener('hashchange', restoreRoute);
+    window.addEventListener('popstate', restoreRoute);
 
     galleryItems.forEach(item => {
       item.addEventListener('click', () => {
@@ -632,6 +648,7 @@
 
 
     render(routeFromHash());
+    if (routes[current] !== current) document.getElementById('toggle-' + current).scrollIntoView({block:'nearest'});
   </script>
 </body>
 </html>
