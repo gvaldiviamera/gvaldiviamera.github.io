@@ -495,28 +495,116 @@
         column-count: 1;
       }
     }
+
+    /* Sidebar navigation and editorial layout. */
+    [hidden] { display: none !important; }
+    .site-title a { color: var(--text-main); text-decoration: none; }
+    .header-inner, .site-layout, footer { max-width: 1120px; }
+    header { padding: 30px 24px 22px; }
+    .site-layout {
+      display: grid;
+      grid-template-columns: 218px minmax(0, 1fr);
+      gap: 34px;
+      margin: 0 auto;
+      padding: 30px 24px 42px;
+      align-items: start;
+    }
+    .sidebar { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; padding-right: 17px; border-right: 1px solid var(--border); }
+    .sidebar-nav { border: 0; margin: 0; padding: 0; }
+    .nav-tree, .nav-children { list-style: none; margin: 0; padding: 0; }
+    .nav-tree li, .nav-children li { margin: 0; padding: 0; }
+    .nav-group + .nav-group { margin-top: 14px; }
+    .nav-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-main); line-height: 1.4; padding: 5px 0; font-size: 1rem; }
+    .nav-heading[aria-current], .nav-heading.is-parent-active { color: var(--accent); }
+    .nav-chevron { width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(-45deg); margin: 0 4px; flex: 0 0 6px; }
+    .nav-heading[aria-expanded="true"] .nav-chevron { transform: rotate(45deg); }
+    .nav-children { border-left: 1px solid var(--border); margin: 6px 0 3px 2px; padding-left: 13px; }
+    .nav-children a { display: block; color: var(--text-muted); font-size: .94rem; padding: 5px 0; line-height: 1.4; }
+    .nav-children a[aria-current] { color: var(--accent); font-weight: 600; }
+    .sidebar-nav a:focus-visible, .overview-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    main { max-width: none; padding: 0; margin: 0; min-width: 0; min-height: 320px; }
+    .section, .research-panel, .resource-panel, .elsewhere-panel { display: block; }
+    .section + .section { margin-top: 36px; }
+    .js .section + .section { margin-top: 0; }
+    .section-title { font-size: 1.5rem; }
+    .subsection-title { margin: 22px 0 16px; font-size: 1.12rem; font-weight: 500; }
+    .section-overview { margin: 22px 0 28px; }
+    .overview-list { list-style: none; margin: 0; }
+    .overview-list li { border-top: 1px solid var(--border); padding: 14px 0; margin: 0; }
+    .overview-list li:last-child { border-bottom: 1px solid var(--border); }
+    .overview-list a { font-size: 1.12rem; }
+    .overview-list p { font-size: .94rem; color: var(--text-muted); margin: 3px 0 0; }
+    .home-layout { grid-template-columns: minmax(160px, 245px) minmax(0, 1fr); gap: 24px; }
+    .info-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 22px; overflow-wrap: anywhere; }
+    .link-row { overflow-wrap: anywhere; }
+    .skip-link { position: absolute; left: 12px; top: -100px; z-index: 10; background: var(--surface); padding: 8px 14px; }
+    .skip-link:focus { top: 12px; }
+    .cv-frame { height: min(76vh, 900px); min-height: 360px; }
+    @media (max-width: 850px) {
+      .site-layout { grid-template-columns: 185px minmax(0, 1fr); gap: 22px; }
+      .home-layout, .info-grid { grid-template-columns: 1fr; }
+      .profile-photo { max-width: 245px; }
+      .photo-gallery { column-count: 2; }
+    }
+    @media (max-width: 620px) {
+      header { padding: 24px 18px 16px; }
+      .site-layout { display: block; padding: 18px 18px 32px; }
+      .sidebar { position: static; max-height: none; overflow: visible; padding: 0 0 17px; margin-bottom: 24px; border-right: 0; border-bottom: 1px solid var(--border); }
+      .nav-group + .nav-group { margin-top: 4px; }
+      .nav-heading { padding: 8px 0; }
+      .nav-children a { padding: 8px 0; }
+      main { min-height: 220px; }
+    }
+    @media (max-width: 480px) { .photo-gallery { column-count: 1; } }
+
   </style>
 </head>
 
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header>
     <div class="header-inner">
-      <div class="site-title">Gustavo Valdivia-Mera</div>
+      <div class="site-title"><a href="#home">Gustavo Valdivia-Mera</a></div>
 
-      <nav aria-label="Main navigation">
-        <div class="nav-buttons">
-          <button class="nav-button active" type="button" data-target="home">Home</button>
-          <button class="nav-button" type="button" data-target="research">Research</button>
-          <button class="nav-button" type="button" data-target="physics-resources">Theoretical Physics Resources</button>
-          <button class="nav-button" type="button" data-target="elsewhere">Elsewhere</button>
-          <button class="nav-button" type="button" data-target="cv">CV</button>
-        </div>
-      </nav>
+      
     </div>
   </header>
 
-  <main>
-    <section id="home" class="section active">
+  <div class="site-layout">
+    <aside class="sidebar">
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <ul class="nav-tree">
+          <li class="nav-group">
+            <a class="nav-heading" href="#home">Home</a>
+          </li>
+          <li class="nav-group">
+            <a class="nav-heading" href="#research" aria-expanded="true" aria-controls="nav-research">Research<span class="nav-chevron" aria-hidden="true"></span></a>
+            <ul class="nav-children" id="nav-research">
+              <li><a href="#articles">Articles</a></li>
+              <li><a href="#presentations">Presentations</a></li>
+            </ul>
+          </li>
+          <li class="nav-group">
+            <a class="nav-heading" href="#physics-resources" aria-expanded="true" aria-controls="nav-physics-resources">Physics Resources<span class="nav-chevron" aria-hidden="true"></span></a>
+            <ul class="nav-children" id="nav-physics-resources">
+              <li><a href="#study-programs">Study Programs</a></li>
+            </ul>
+          </li>
+          <li class="nav-group">
+            <a class="nav-heading" href="#the-real-world" aria-expanded="true" aria-controls="nav-the-real-world">The Real World<span class="nav-chevron" aria-hidden="true"></span></a>
+            <ul class="nav-children" id="nav-the-real-world">
+              <li><a href="#guides">Guides</a></li>
+              <li><a href="#photographs">Photographs</a></li>
+            </ul>
+          </li>
+          <li class="nav-group">
+            <a class="nav-heading" href="#cv">CV</a>
+          </li>
+        </ul>
+      </nav>
+    </aside>
+  <main id="main-content" tabindex="-1">
+    <section id="home" class="section active" aria-label="Home">
       <div class="home-layout">
         <img src="images/Gus.jpg" class="profile-photo" alt="Gustavo Valdivia-Mera">
 
@@ -571,15 +659,18 @@
     </section>
 
     <section id="research" class="section">
-      <p>Selected articles and presentations are listed below in reverse chronological order.</p>
-      <p class="author-order-note"><span class="author-order-star">*</span> Alphabetical author order.</p>
-
-      <div class="research-tabs" role="tablist" aria-label="Research categories">
-        <button class="research-tab active" type="button" data-research-tab="articles">Articles</button>
-        <button class="research-tab" type="button" data-research-tab="presentations">Presentations</button>
+      <h1 class="section-title">Research</h1>
+      <div class="section-overview" id="research-overview">
+        <ul class="overview-list">
+          <li><a href="#articles">Articles</a><p>Eight research articles and preprints.</p></li>
+          <li><a href="#presentations">Presentations</a><p>Five talks and posters.</p></li>
+        </ul>
       </div>
 
-      <div id="articles-panel" class="research-panel active">
+      <div id="articles-panel" class="research-panel" data-route="articles">
+          <h2 class="subsection-title">Articles</h2>
+          <p>Selected articles are listed in reverse chronological order.</p>
+          <p class="author-order-note"><span class="author-order-star">*</span> Alphabetical author order.</p>
           <ul class="publication-list">
             <li>
               <div class="item-title"><span class="author-order-star">*</span> Thermodynamics and mechanical laws of causal-diamond horizons</div>
@@ -661,7 +752,8 @@
           </ul>
       </div>
 
-      <div id="presentations-panel" class="research-panel">
+      <div id="presentations-panel" class="research-panel" data-route="presentations">
+          <h2 class="subsection-title">Presentations</h2>
           <ul class="talk-list">
             <li>
               <div class="item-title">Strange Metals and Black Holes: A Holographic Correspondence</div>
@@ -702,17 +794,18 @@
     </section>
 
     <section id="physics-resources" class="section">
-      <h1 class="section-title">Theoretical Physics Resources</h1>
+      <h1 class="section-title">Physics Resources</h1>
       <p>
         These resources include lecture-style notes and structured study programs on selected topics in theoretical physics. They are updated periodically. If you find typos or have comments, please contact me at aremaividlav@gmail.com.
       </p>
 
-      <div class="resource-tabs" role="tablist" aria-label="Theoretical physics resource categories">
-        <button class="resource-tab active" type="button" data-resource-tab="study-programs">Study Programs</button>
-        <button class="resource-tab" type="button" data-resource-tab="lecture-notes">Lecture Notes</button>
+            <div class="section-overview" id="physics-resources-overview">
+        <ul class="overview-list">
+          <li><a href="#study-programs">Study Programs</a><p>Structured programs in theoretical physics.</p></li>
+        </ul>
       </div>
-
-      <div id="study-programs-panel" class="resource-panel active">
+      <div id="study-programs-panel" class="resource-panel" data-route="study-programs">
+        <h2 class="subsection-title">Study Programs</h2>
         <ul class="resource-list">
           <li>
             <div class="item-title">AdS/CFT and Holographic Duality</div>
@@ -736,23 +829,43 @@
         </ul>
       </div>
 
-      <div id="lecture-notes-panel" class="resource-panel">
+      <!-- Add Lecture Notes to the sidebar and overview when material is published. -->
+      <div id="lecture-notes-panel" class="resource-panel" data-route="lecture-notes" hidden>
       </div>
     </section>
 
-    <section id="elsewhere" class="section">
-      <h1 class="section-title">Elsewhere</h1>
+    <section id="the-real-world" class="section">
+      <h1 class="section-title">The Real World</h1>
       <p>
-        Elsewhere is a collection of personal projects, photographs, notes, and guides on subjects beyond physics.
+        Studies, essays, guides, and personal photographs.
       </p>
 
-      <div class="elsewhere-tabs" role="tablist" aria-label="Elsewhere categories">
-        <button class="elsewhere-tab active" type="button" data-elsewhere-tab="photographs">Photographs</button>
-        <button class="elsewhere-tab" type="button" data-elsewhere-tab="guides">Guides</button>
-        <button class="elsewhere-tab" type="button" data-elsewhere-tab="notes-essays">Notes &amp; Essays</button>
+            <div class="section-overview" id="the-real-world-overview">
+        <ul class="overview-list">
+          <li><a href="#guides">Guides</a><p>A Map for Listening to Classical Music.</p></li>
+          <li><a href="#photographs">Photographs</a><p>Personal and academic moments.</p></li>
+        </ul>
+      </div>
+      <div id="elsewhere-guides-panel" class="elsewhere-panel" data-route="guides">
+        <h2 class="subsection-title">Guides</h2>
+        <ul class="elsewhere-list">
+          <li>
+            <div class="item-title">A Map for Listening to Classical Music</div>
+            <div>Works, periods, genres, performances, and routes for exploration.</div>
+            <div class="item-meta">Revised edition &middot; October 2026 &middot; 92 pages &middot; Open access (CC BY 4.0).</div>
+            <div class="item-links">
+              <a href="guides/A_Map_for_Listening_to_Classical_Music.pdf" target="_blank">Guide PDF</a>
+            </div>
+          </li>
+        </ul>
       </div>
 
-      <div id="elsewhere-photographs-panel" class="elsewhere-panel active">
+      <!-- Add Studies & Essays to the sidebar and overview when material is published. -->
+      <div id="elsewhere-notes-essays-panel" class="elsewhere-panel" data-route="studies-essays" hidden>
+      </div>
+
+      <div id="elsewhere-photographs-panel" class="elsewhere-panel" data-route="photographs">
+        <h2 class="subsection-title">Photographs</h2>
         <div class="photo-gallery" aria-label="Personal photograph gallery">
           <figure class="gallery-entry">
             <button class="gallery-item" type="button" data-full="images/gallery/full/trieste.jpg">
@@ -799,25 +912,9 @@
         </div>
       </div>
 
-      <div id="elsewhere-guides-panel" class="elsewhere-panel">
-        <ul class="elsewhere-list">
-          <li>
-            <div class="item-title">A Map for Listening to Classical Music</div>
-            <div>Works, periods, genres, performances, and routes for exploration.</div>
-            <div class="item-meta">Revised edition &middot; October 2026 &middot; 92 pages &middot; Open access (CC BY 4.0).</div>
-            <div class="item-links">
-              <a href="guides/A_Map_for_Listening_to_Classical_Music.pdf" target="_blank">Guide PDF</a>
-            </div>
-          </li>
-        </ul>
-      </div>
-
-      <div id="elsewhere-notes-essays-panel" class="elsewhere-panel">
-      </div>
-
       <dialog id="gallery-lightbox" class="gallery-lightbox" aria-label="Expanded photograph">
         <button id="gallery-lightbox-close" class="gallery-lightbox-close" type="button" aria-label="Close photograph">&times;</button>
-        <img id="gallery-lightbox-image" src="" alt="">
+        <img id="gallery-lightbox-image" alt="">
       </dialog>
     </section>
 
@@ -837,97 +934,90 @@
       </iframe>
     </section>
   </main>
+  </div>
 
   <footer>
     Last update: November 2026
   </footer>
 
   <script>
-    const buttons = document.querySelectorAll('.nav-button');
-    const sections = document.querySelectorAll('.section');
-    const researchTabs = document.querySelectorAll('.research-tab');
-    const researchPanels = document.querySelectorAll('.research-panel');
-    const resourceTabs = document.querySelectorAll('.resource-tab');
-    const resourcePanels = document.querySelectorAll('.resource-panel');
-    const elsewhereTabs = document.querySelectorAll('.elsewhere-tab');
-    const elsewherePanels = document.querySelectorAll('.elsewhere-panel');
+    const routes = {"home":"home","research":"research","articles":"research","presentations":"research","physics-resources":"physics-resources","study-programs":"physics-resources","the-real-world":"the-real-world","guides":"the-real-world","photographs":"the-real-world","cv":"cv"};
+    const aliases = {'elsewhere':'the-real-world','lecture-notes':'physics-resources','elsewhere-guides-panel':'guides','elsewhere-photographs-panel':'photographs','elsewhere-notes-essays-panel':'the-real-world','articles-panel':'articles','presentations-panel':'presentations','study-programs-panel':'study-programs'};
+    const sections = [...document.querySelectorAll('main > .section')];
+    const headings = [...document.querySelectorAll('.nav-heading')];
+    const navLinks = [...document.querySelectorAll('.sidebar-nav a')];
+    const panels = [...document.querySelectorAll('[data-route]')];
+    const overviews = [...document.querySelectorAll('.section-overview')];
     const galleryItems = document.querySelectorAll('.gallery-item');
     const galleryLightbox = document.getElementById('gallery-lightbox');
     const galleryLightboxImage = document.getElementById('gallery-lightbox-image');
     const galleryLightboxClose = document.getElementById('gallery-lightbox-close');
-    const sectionAliases = {
-      'lecture-notes': 'physics-resources'
-    };
+    let current = 'home';
+    let expanded = '';
+    document.documentElement.classList.add('js');
 
-    function setActiveResearchTab(tabId) {
-      researchTabs.forEach(tab => {
-        tab.classList.toggle('active', tab.dataset.researchTab === tabId);
+    function routeFromHash() {
+      const hash = window.location.hash.slice(1);
+      const route = Object.hasOwn(aliases, hash) ? aliases[hash] : hash;
+      return Object.hasOwn(routes, route) ? route : 'home';
+    }
+
+    function updateMenu() {
+      headings.forEach(link => {
+        const group = link.hash.slice(1);
+        const controls = link.getAttribute('aria-controls');
+        const parentActive = routes[current] === group && current !== group;
+        link.classList.toggle('is-parent-active', parentActive);
+        if (controls) {
+          const open = expanded === group;
+          link.setAttribute('aria-expanded', String(open));
+          document.getElementById(controls).hidden = !open;
+        }
       });
-
-      researchPanels.forEach(panel => {
-        panel.classList.toggle('active', panel.id === tabId + '-panel');
+      navLinks.forEach(link => {
+        if (link.hash.slice(1) === current) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
       });
     }
 
-    function setActiveResourceTab(tabId) {
-      resourceTabs.forEach(tab => {
-        tab.classList.toggle('active', tab.dataset.resourceTab === tabId);
-      });
-
-      resourcePanels.forEach(panel => {
-        panel.classList.toggle('active', panel.id === tabId + '-panel');
-      });
+    function render(route, moveFocus = false) {
+      current = route;
+      const parent = routes[route];
+      expanded = parent;
+      sections.forEach(section => { section.hidden = section.id !== parent; });
+      overviews.forEach(overview => { overview.hidden = overview.id !== route + '-overview'; });
+      panels.forEach(panel => { panel.hidden = panel.dataset.route !== route; });
+      updateMenu();
+      const label = navLinks.find(link => link.hash.slice(1) === route)?.textContent.trim();
+      document.title = route === 'home' ? 'Gustavo Valdivia-Mera' : label + ' | Gustavo Valdivia-Mera';
+      if (moveFocus) {
+        document.getElementById('main-content').focus({preventScroll:true});
+      }
+      window.scrollTo(0, 0);
     }
 
-    function setActiveElsewhereTab(tabId) {
-      elsewhereTabs.forEach(tab => {
-        tab.classList.toggle('active', tab.dataset.elsewhereTab === tabId);
-      });
-
-      elsewherePanels.forEach(panel => {
-        panel.classList.toggle('active', panel.id === 'elsewhere-' + tabId + '-panel');
-      });
-    }
-
-    function setActiveSection(sectionId) {
-      const requestedId = sectionAliases[sectionId] || sectionId;
-      const targetId = document.getElementById(requestedId) ? requestedId : 'home';
-
-      buttons.forEach(button => {
-        button.classList.toggle('active', button.dataset.target === targetId);
-      });
-
-      sections.forEach(section => {
-        section.classList.toggle('active', section.id === targetId);
-      });
-    }
-
-    buttons.forEach(button => {
-      button.addEventListener('click', () => {
-        const target = button.dataset.target;
-        setActiveSection(target);
-        const nextUrl = target === 'home' ? window.location.pathname : '#' + target;
-        window.history.replaceState(null, '', nextUrl);
-      });
+    document.addEventListener('click', event => {
+      const link = event.target.closest('.nav-heading, .nav-children a, .overview-list a, .site-title a');
+      if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const target = link.hash.slice(1);
+      if (!Object.hasOwn(routes, target)) return;
+      event.preventDefault();
+      if (target === current && link.classList.contains('nav-heading') && link.hasAttribute('aria-controls')) {
+        expanded = expanded === target ? '' : target;
+        updateMenu();
+        return;
+      }
+      if (target !== current || window.location.hash !== '#' + target) {
+        window.history.pushState(null, '', '#' + target);
+        render(target);
+      }
     });
 
-    researchTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        setActiveResearchTab(tab.dataset.researchTab);
-      });
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#main-content') return;
+      render(routeFromHash());
     });
-
-    resourceTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        setActiveResourceTab(tab.dataset.resourceTab);
-      });
-    });
-
-    elsewhereTabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        setActiveElsewhereTab(tab.dataset.elsewhereTab);
-      });
-    });
+    window.addEventListener('popstate', () => render(routeFromHash()));
 
     galleryItems.forEach(item => {
       item.addEventListener('click', () => {
@@ -954,15 +1044,12 @@
     });
 
     galleryLightbox.addEventListener('close', () => {
-      galleryLightboxImage.src = '';
+      galleryLightboxImage.removeAttribute('src');
       galleryLightboxImage.alt = '';
     });
 
-    window.addEventListener('hashchange', () => {
-      setActiveSection(window.location.hash.replace('#', '') || 'home');
-    });
 
-    setActiveSection(window.location.hash.replace('#', '') || 'home');
+    render(routeFromHash());
   </script>
 </body>
 </html>
