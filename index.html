@@ -287,12 +287,12 @@
       margin-bottom: 20px;
     }
 
-    #elsewhere .elsewhere-list {
+    #the-real-world .elsewhere-list {
       list-style: none;
       margin-left: 0;
     }
 
-    #elsewhere .elsewhere-list li {
+    #the-real-world .elsewhere-list li {
       margin-bottom: 20px;
     }
 
@@ -667,7 +667,7 @@
         </ul>
       </div>
 
-      <div id="articles-panel" class="research-panel" data-route="articles">
+      <div id="articles" class="research-panel" data-route="articles">
           <h2 class="subsection-title">Articles</h2>
           <p>Selected articles are listed in reverse chronological order.</p>
           <p class="author-order-note"><span class="author-order-star">*</span> Alphabetical author order.</p>
@@ -752,7 +752,7 @@
           </ul>
       </div>
 
-      <div id="presentations-panel" class="research-panel" data-route="presentations">
+      <div id="presentations" class="research-panel" data-route="presentations">
           <h2 class="subsection-title">Presentations</h2>
           <ul class="talk-list">
             <li>
@@ -804,7 +804,7 @@
           <li><a href="#study-programs">Study Programs</a><p>Structured programs in theoretical physics.</p></li>
         </ul>
       </div>
-      <div id="study-programs-panel" class="resource-panel" data-route="study-programs">
+      <div id="study-programs" class="resource-panel" data-route="study-programs">
         <h2 class="subsection-title">Study Programs</h2>
         <ul class="resource-list">
           <li>
@@ -846,7 +846,7 @@
           <li><a href="#photographs">Photographs</a><p>Personal and academic moments.</p></li>
         </ul>
       </div>
-      <div id="elsewhere-guides-panel" class="elsewhere-panel" data-route="guides">
+      <div id="guides" class="elsewhere-panel" data-route="guides">
         <h2 class="subsection-title">Guides</h2>
         <ul class="elsewhere-list">
           <li>
@@ -864,7 +864,7 @@
       <div id="elsewhere-notes-essays-panel" class="elsewhere-panel" data-route="studies-essays" hidden>
       </div>
 
-      <div id="elsewhere-photographs-panel" class="elsewhere-panel" data-route="photographs">
+      <div id="photographs" class="elsewhere-panel" data-route="photographs">
         <h2 class="subsection-title">Photographs</h2>
         <div class="photo-gallery" aria-label="Personal photograph gallery">
           <figure class="gallery-entry">
@@ -1009,7 +1009,11 @@
       }
       if (target !== current || window.location.hash !== '#' + target) {
         window.history.pushState(null, '', '#' + target);
-        render(target);
+        const fromOverview = link.closest('.overview-list') !== null;
+        render(target, fromOverview);
+        if (window.matchMedia('(max-width: 620px)').matches && routes[target] !== target) {
+          document.getElementById('main-content').scrollIntoView({block:'start'});
+        }
       }
     });
 
