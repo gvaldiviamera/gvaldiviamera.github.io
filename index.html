@@ -17,546 +17,105 @@
       --surface: #ffffff;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background: var(--bg-main);
-      color: var(--text-main);
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 16px;
-      line-height: 1.6;
-    }
-
-    a {
-      color: var(--accent);
-      text-decoration: none;
-    }
-
-    a:hover,
-    a:focus {
-      color: var(--accent-hover);
-      text-decoration: underline;
-    }
-
-    header {
-      background: var(--bg-header);
-      border-bottom: 1px solid var(--border);
-      padding: 26px 18px 14px;
-    }
-
-    .header-inner,
-    main,
-    footer {
-      max-width: 980px;
-      margin: 0 auto;
-    }
-
-    .site-title {
-      font-size: 2rem;
-      font-weight: 500;
-      letter-spacing: 0;
-      line-height: 1.2;
-    }
-
-    nav {
-      border-top: 1px solid var(--border);
-      margin-top: 18px;
-      padding-top: 12px;
-    }
-
-    .nav-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    .nav-button {
-      appearance: none;
-      background: transparent;
-      border: 0;
-      border-bottom: 2px solid transparent;
-      color: var(--text-main);
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.95rem;
-      padding: 2px 0 5px;
-    }
-
-    .nav-button:hover,
-    .nav-button:focus {
-      color: var(--accent);
-    }
-
-    .nav-button.active {
-      border-bottom-color: var(--accent);
-      color: var(--accent);
-    }
-
-    main {
-      padding: 34px 18px 42px;
-    }
-
-    .section {
-      display: none;
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    .section-title {
-      font-size: 1.35rem;
-      font-weight: 500;
-      line-height: 1.3;
-      margin-bottom: 18px;
-    }
-
-    .subsection-title {
-      border-bottom: 1px solid var(--border);
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin: 30px 0 12px;
-      padding-bottom: 6px;
-    }
-
-    p {
-      margin-bottom: 0.9em;
-    }
-
-    ul {
-      margin: 0 0 1em 1.25em;
-    }
-
-    li {
-      margin-bottom: 0.72em;
-      padding-left: 0.1em;
-    }
-
-    .home-layout {
-      align-items: start;
-      display: grid;
-      gap: 32px;
-      grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
-    }
-
-    .profile-photo {
-      aspect-ratio: 1 / 1;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      max-width: 340px;
-      object-fit: cover;
-      width: 100%;
-    }
-
-    .home-text {
-      max-width: 660px;
-    }
-
-    .info-grid {
-      border-top: 1px solid var(--border);
-      display: grid;
-      gap: 28px;
-      grid-template-columns: minmax(220px, 0.85fr) minmax(260px, 1.15fr);
-      margin-top: 26px;
-      padding-top: 22px;
-    }
-
-    .info-heading {
-      color: var(--text-main);
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 8px;
-      text-transform: none;
-    }
-
-    .links-heading {
-      margin-top: 14px;
-    }
-
-    .link-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px 8px;
-      margin-top: 10px;
-    }
-
-    .link-row a:not(:last-child)::after {
-      color: var(--text-muted);
-      content: "\00b7";
-      margin-left: 8px;
-      text-decoration: none;
-    }
-
-    .compact-list {
-      margin: 0 0 1em 1.1em;
-    }
-
-    .compact-list li {
-      margin-bottom: 0.35em;
-      padding-left: 0;
-    }
-
-    .publication-list,
-    .talk-list,
-    .notes-list {
-      list-style: none;
-      margin-left: 0;
-    }
-
-    .publication-list li,
-    .talk-list li,
-    .notes-list li {
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 0;
-      padding: 12px 0;
-    }
-
-    .publication-list li:first-child,
-    .talk-list li:first-child,
-    .notes-list li:first-child {
-      padding-top: 0;
-    }
-
-    .research-tabs,
-    .resource-tabs,
-    .elsewhere-tabs {
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      gap: 18px;
-      margin: 18px 0 18px;
-    }
-
-    .elsewhere-tabs {
-      flex-wrap: wrap;
-    }
-
-    .research-tab,
-    .resource-tab,
-    .elsewhere-tab {
-      appearance: none;
-      background: transparent;
-      border: 0;
-      border-bottom: 2px solid transparent;
-      color: var(--text-main);
-      cursor: pointer;
-      font-family: inherit;
-      font-size: 0.96rem;
-      padding: 0 0 7px;
-    }
-
-    .research-tab.active,
-    .resource-tab.active,
-    .elsewhere-tab.active {
-      border-bottom-color: var(--accent);
-      color: var(--accent);
-    }
-
-    .research-panel,
-    .resource-panel,
-    .elsewhere-panel {
-      display: none;
-    }
-
-    .research-panel.active,
-    .resource-panel.active,
-    .elsewhere-panel.active {
-      display: block;
-    }
-
-    #research .subsection-title {
-      margin-top: 0;
-    }
-
-    #research .publication-list li,
-    #research .talk-list li {
-      border-bottom: 0;
-      margin-bottom: 15px;
-      padding: 0;
-    }
-
-    #physics-resources .resource-list {
-      list-style: none;
-      margin-left: 0;
-    }
-
-    #physics-resources .resource-list li {
-      margin-bottom: 20px;
-    }
-
-    #the-real-world .elsewhere-list {
-      list-style: none;
-      margin-left: 0;
-    }
-
-    #the-real-world .elsewhere-list li {
-      margin-bottom: 20px;
-    }
-
-    #physics-resources .resource-stage {
-      margin-top: 5px;
-      padding-left: 14px;
-    }
-
-    #physics-resources .resource-stage-title {
-      font-weight: 500;
-    }
-
-    .item-title {
-      font-weight: 600;
-    }
-
-    .item-meta,
-    .small {
-      color: var(--text-muted);
-      font-size: 0.94rem;
-    }
-
-    .author-order-note {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin: -4px 0 18px;
-    }
-
-    .author-order-star {
-      color: #b21f2d;
-      font-weight: 700;
-    }
-
-    .item-links {
-      font-size: 0.94rem;
-      margin-top: 2px;
-    }
-
-    .item-links a + a::before {
-      color: var(--text-muted);
-      content: " \00b7 ";
-    }
-
-    .notes-topic {
-      margin-top: 22px;
-    }
-
-    .notes-topic h3 {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .photo-gallery {
-      column-count: 3;
-      column-gap: 12px;
-    }
-
-    .gallery-entry {
-      break-inside: avoid;
-      margin: 0 0 16px;
-    }
-
-    .gallery-item {
-      appearance: none;
-      background: transparent;
-      border: 0;
-      cursor: zoom-in;
-      display: block;
-      margin: 0;
-      padding: 0;
-      width: 100%;
-    }
-
-    .gallery-item img {
-      border-radius: 3px;
-      display: block;
-      height: auto;
-      transition: opacity 150ms ease;
-      width: 100%;
-    }
-
-    .gallery-item:hover img,
-    .gallery-item:focus-visible img {
-      opacity: 0.86;
-    }
-
-    .gallery-item:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-
-    .gallery-entry figcaption {
-      color: var(--text-muted);
-      font-size: 0.84rem;
-      line-height: 1.45;
-      margin-top: 6px;
-    }
-
-    .gallery-lightbox {
-      background: transparent;
-      border: 0;
-      height: 100vh;
-      max-height: none;
-      max-width: none;
-      padding: 40px;
-      width: 100vw;
-    }
-
-    .gallery-lightbox[open] {
-      align-items: center;
-      display: flex;
-      justify-content: center;
-    }
-
-    .gallery-lightbox::backdrop {
-      background: rgba(0, 0, 0, 0.88);
-    }
-
-    .gallery-lightbox img {
-      display: block;
-      max-height: calc(100vh - 80px);
-      max-width: calc(100vw - 80px);
-      object-fit: contain;
-    }
-
-    .gallery-lightbox-close {
-      background: rgba(0, 0, 0, 0.55);
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      border-radius: 50%;
-      color: #fff;
-      cursor: pointer;
-      font-size: 1.45rem;
-      height: 38px;
-      line-height: 1;
-      position: fixed;
-      right: 18px;
-      top: 18px;
-      width: 38px;
-    }
-
-    .cv-frame {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      height: 720px;
-      margin-top: 14px;
-      width: 100%;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      color: var(--text-muted);
-      font-size: 0.86rem;
-      padding: 18px 18px 24px;
-      text-align: center;
-    }
-
-    @media (max-width: 760px) {
-      header {
-        padding-top: 22px;
-      }
-
-      .site-title {
-        font-size: 1.72rem;
-      }
-
-      .nav-buttons {
-        gap: 12px;
-      }
-
-      .home-layout,
-      .info-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .profile-photo {
-        max-width: 260px;
-      }
-
-      main {
-        padding-top: 28px;
-      }
-
-      .photo-gallery {
-        column-count: 2;
-      }
-
-      .gallery-lightbox {
-        padding: 18px;
-      }
-
-      .gallery-lightbox img {
-        max-height: calc(100vh - 36px);
-        max-width: calc(100vw - 36px);
-      }
-    }
-
-    @media (max-width: 480px) {
-      .photo-gallery {
-        column-count: 1;
-      }
-    }
-
-    /* Sidebar navigation and editorial layout. */
+    * { box-sizing: border-box; }
     [hidden] { display: none !important; }
+    body { margin: 0; background: var(--bg-main); color: var(--text-main); font: 16px/1.65 Georgia, "Times New Roman", serif; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-hover); text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    p { margin: 0 0 1em; }
+    img { max-width: 100%; }
+    .header-inner, .site-layout, footer { max-width: 1100px; margin: 0 auto; }
+    header { background: var(--bg-header); border-bottom: 1px solid var(--border); padding: 30px 0 24px; }
+    .header-inner { padding: 0 28px; }
+    .site-title { font-size: clamp(1.65rem, 3vw, 2.15rem); font-weight: 400; line-height: 1.2; }
     .site-title a { color: var(--text-main); text-decoration: none; }
-    .header-inner, .site-layout, footer { max-width: 1120px; }
-    header { padding: 30px 24px 22px; }
-    .site-layout {
-      display: grid;
-      grid-template-columns: 218px minmax(0, 1fr);
-      gap: 34px;
-      margin: 0 auto;
-      padding: 30px 24px 42px;
-      align-items: start;
-    }
-    .sidebar { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; padding-right: 17px; border-right: 1px solid var(--border); }
-    .sidebar-nav { border: 0; margin: 0; padding: 0; }
+    .site-layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 40px; padding: 38px 28px 56px; align-items: start; min-height: calc(100vh - 180px); }
+    .sidebar { position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; padding: 2px 14px 12px 4px; border-right: 1px solid var(--border); }
     .nav-tree, .nav-children { list-style: none; margin: 0; padding: 0; }
-    .nav-tree li, .nav-children li { margin: 0; padding: 0; }
-    .nav-group + .nav-group { margin-top: 14px; }
-    .nav-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-main); line-height: 1.4; padding: 5px 0; font-size: 1rem; }
+    .nav-group + .nav-group { margin-top: 11px; }
+    .nav-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--text-main); padding: 6px 0; line-height: 1.4; }
     .nav-heading[aria-current], .nav-heading.is-parent-active { color: var(--accent); }
+    .nav-heading[aria-current] { font-weight: 600; }
     .nav-chevron { width: 6px; height: 6px; border-right: 1px solid currentColor; border-bottom: 1px solid currentColor; transform: rotate(-45deg); margin: 0 4px; flex: 0 0 6px; }
     .nav-heading[aria-expanded="true"] .nav-chevron { transform: rotate(45deg); }
-    .nav-children { border-left: 1px solid var(--border); margin: 6px 0 3px 2px; padding-left: 13px; }
-    .nav-children a { display: block; color: var(--text-muted); font-size: .94rem; padding: 5px 0; line-height: 1.4; }
+    .nav-children { border-left: 1px solid var(--border); margin: 5px 0 4px 2px; padding-left: 12px; }
+    .nav-children a { display: block; color: var(--text-muted); font-size: .94rem; padding: 6px 0; line-height: 1.4; }
     .nav-children a[aria-current] { color: var(--accent); font-weight: 600; }
-    .sidebar-nav a:focus-visible, .overview-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-    main { max-width: none; padding: 0; margin: 0; min-width: 0; min-height: 320px; }
-    .section, .research-panel, .resource-panel, .elsewhere-panel { display: block; }
-    .section + .section { margin-top: 36px; }
+    main { min-width: 0; min-height: 280px; overflow-wrap: anywhere; }
+    .section + .section { margin-top: 40px; }
     .js .section + .section { margin-top: 0; }
-    .section-title { font-size: 1.5rem; }
-    .subsection-title { margin: 22px 0 16px; font-size: 1.12rem; font-weight: 500; }
-    .section-overview { margin: 22px 0 28px; }
-    .overview-list { list-style: none; margin: 0; }
-    .overview-list li { border-top: 1px solid var(--border); padding: 14px 0; margin: 0; }
+    .section-title, .subsection-title { font-size: 1.65rem; font-weight: 400; line-height: 1.3; margin: 0 0 24px; }
+    .section-overview > p { max-width: 68ch; }
+    .overview-list { list-style: none; margin: 26px 0 0; padding: 0; }
+    .overview-list li { border-top: 1px solid var(--border); padding: 15px 0; }
     .overview-list li:last-child { border-bottom: 1px solid var(--border); }
-    .overview-list a { font-size: 1.12rem; }
+    .overview-list a { font-size: 1.1rem; }
     .overview-list p { font-size: .94rem; color: var(--text-muted); margin: 3px 0 0; }
-    .home-layout { grid-template-columns: minmax(160px, 245px) minmax(0, 1fr); gap: 24px; }
-    .info-grid { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 22px; overflow-wrap: anywhere; }
-    .link-row { overflow-wrap: anywhere; }
+
+    .home-layout { display: grid; grid-template-columns: minmax(150px, 205px) minmax(0, 1fr); gap: 28px; align-items: start; }
+    .profile-photo { display: block; width: 100%; max-width: 205px; height: auto; border: 1px solid var(--border); border-radius: 2px; }
+    .home-text > p { max-width: 64ch; }
+    .info-heading { font-size: 1.03rem; line-height: 1.4; font-weight: 600; margin: 0 0 9px; }
+    .links-heading { margin-top: 20px; }
+    .compact-list { margin: 0; padding-left: 1.15em; }
+    .compact-list li { margin: 0 0 6px; }
+    .contact-list { list-style: none; padding: 0; }
+    .link-row { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+    .academic-details { border-top: 1px solid var(--border); margin-top: 30px; padding-top: 24px; }
+    .academic-details .links-heading { margin-top: 25px; }
+
+    .publication-list, .talk-list, .resource-list, .elsewhere-list { list-style: none; padding: 0; margin: 0; }
+    .publication-list > li, .talk-list > li, .resource-list > li, .elsewhere-list > li { border-bottom: 1px solid var(--border); padding: 15px 0; }
+    .publication-list > li:first-child, .talk-list > li:first-child, .resource-list > li:first-child, .elsewhere-list > li:first-child { padding-top: 0; }
+    .publication-list > li:last-child, .talk-list > li:last-child, .resource-list > li:last-child, .elsewhere-list > li:last-child { border-bottom: 0; }
+    .item-title { font-weight: 600; line-height: 1.45; margin-bottom: 3px; }
+    .item-meta, .small, .author-order-note { color: var(--text-muted); font-size: .94rem; }
+    .author-order-note { margin: 0 0 20px; }
+    .author-order-star { font-weight: 700; }
+    .item-links { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .94rem; margin-top: 3px; }
+
+    .photo-gallery { column-count: 3; column-gap: 16px; }
+    .gallery-entry { break-inside: avoid; margin: 0 0 20px; }
+    .gallery-item { appearance: none; background: transparent; border: 0; cursor: zoom-in; display: block; margin: 0; padding: 0; width: 100%; }
+    .gallery-item img { display: block; width: 100%; height: auto; border-radius: 2px; }
+    .gallery-item:hover img { opacity: .88; }
+    .gallery-entry figcaption { color: var(--text-muted); font-size: .86rem; line-height: 1.5; margin-top: 7px; }
+    .gallery-lightbox { background: transparent; border: 0; height: 100%; max-height: none; max-width: none; padding: 40px; width: 100%; }
+    .gallery-lightbox[open] { display: flex; align-items: center; justify-content: center; }
+    .gallery-lightbox::backdrop { background: rgba(0,0,0,.88); }
+    .gallery-lightbox img { display: block; max-height: calc(100vh - 80px); max-width: calc(100vw - 80px); object-fit: contain; }
+    .gallery-lightbox-close { background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.65); border-radius: 50%; color: white; cursor: pointer; font-size: 1.45rem; height: 40px; width: 40px; line-height: 1; position: fixed; top: 14px; right: 14px; }
+    .gallery-lightbox-close:focus-visible { outline-color: white; }
+
+    .cv-frame { display: block; background: var(--surface); border: 1px solid var(--border); height: min(76vh, 900px); min-height: 360px; margin-top: 16px; width: 100%; }
+    footer { border-top: 1px solid var(--border); color: var(--text-muted); font-size: .85rem; padding: 18px 28px 24px; text-align: center; }
     .skip-link { position: absolute; left: 12px; top: -100px; z-index: 10; background: var(--surface); padding: 8px 14px; }
     .skip-link:focus { top: 12px; }
-    .cv-frame { height: min(76vh, 900px); min-height: 360px; }
+
     @media (max-width: 850px) {
-      .site-layout { grid-template-columns: 185px minmax(0, 1fr); gap: 22px; }
-      .home-layout, .info-grid { grid-template-columns: 1fr; }
-      .profile-photo { max-width: 245px; }
+      .site-layout { grid-template-columns: 165px minmax(0, 1fr); gap: 25px; padding: 30px 24px 44px; }
+      .header-inner { padding: 0 24px; }
+      .home-layout { grid-template-columns: minmax(120px, 160px) minmax(0, 1fr); gap: 20px; }
       .photo-gallery { column-count: 2; }
     }
-    @media (max-width: 620px) {
-      header { padding: 24px 18px 16px; }
-      .site-layout { display: block; padding: 18px 18px 32px; }
-      .sidebar { position: static; max-height: none; overflow: visible; padding: 0 0 17px; margin-bottom: 24px; border-right: 0; border-bottom: 1px solid var(--border); }
-      .nav-group + .nav-group { margin-top: 4px; }
-      .nav-heading { padding: 8px 0; }
-      .nav-children a { padding: 8px 0; }
-      main { min-height: 220px; }
+    @media (max-width: 680px) {
+      header { padding: 24px 0 20px; }
+      .header-inner { padding: 0 20px; }
+      .site-layout { display: block; padding: 16px 20px 36px; min-height: 0; }
+      .sidebar { position: static; max-height: none; overflow: visible; padding: 0 0 16px; margin-bottom: 28px; border-right: 0; border-bottom: 1px solid var(--border); }
+      .nav-group + .nav-group { margin-top: 2px; }
+      .nav-heading, .nav-children a { padding: 10px 0; }
+      .section-title, .subsection-title { font-size: 1.5rem; margin-bottom: 20px; }
+      main { min-height: 200px; }
     }
-    @media (max-width: 480px) { .photo-gallery { column-count: 1; } }
-
+    @media (max-width: 440px) {
+      .home-layout { grid-template-columns: 1fr; gap: 20px; }
+      .profile-photo { max-width: 180px; }
+      .photo-gallery { column-count: 1; }
+      .gallery-lightbox { padding: 16px; }
+      .gallery-lightbox img { max-height: calc(100vh - 32px); max-width: calc(100vw - 32px); }
+    }
   </style>
 </head>
 
@@ -616,27 +175,23 @@
             based in the Department of Physics and the Texas Center for Superconductivity.
           </p>
 
-        </div>
-      </div>
-
-      <div class="info-grid">
-        <div>
-          <div class="info-heading">Contact</div>
-          <ul class="compact-list">
+          <h2 class="info-heading">Contact</h2>
+          <ul class="compact-list contact-list">
             <li>Personal Email: <a href="mailto:aremaividlav@gmail.com">aremaividlav@gmail.com</a></li>
             <li>Office: TcSUH, Room 310.</li>
           </ul>
 
-          <div class="info-heading links-heading">Links</div>
+          <h2 class="info-heading links-heading">Links</h2>
           <div class="link-row" aria-label="Academic and professional links">
             <a href="https://www.linkedin.com/in/gvmphysics/" target="_blank" rel="noopener">LinkedIn</a>
             <a href="https://inspirehep.net/authors/2875122?ui-citation-summary=true" target="_blank" rel="noopener">INSPIRE-HEP</a>
             <a href="https://scholar.google.com/citations?user=h5iBKx4AAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a>
           </div>
         </div>
+      </div>
 
-        <div>
-          <div class="info-heading">Selected Academic Distinctions</div>
+      <div class="academic-details">
+          <h2 class="info-heading">Selected Academic Distinctions</h2>
           <ul class="compact-list distinctions-list">
             <li>La Guerrera - The Elva Morua de Rodriguez Scholarship, University of Houston, 2026-2027.</li>
             <li>Student Ambassador, American Physical Society (APS), 2026-2027.</li>
@@ -648,17 +203,16 @@
             <li>Research Scholarship, UNMSM Vice-Chancellor's Office, 2018.</li>
           </ul>
 
-          <div class="info-heading links-heading">Teaching</div>
+          <h2 class="info-heading links-heading">Teaching</h2>
           <ul class="compact-list">
             <li>Teaching Assistant, University of Houston, 2023-2025. Quantum Mechanics; Quantum Mechanics II; Physics Laboratory.</li>
           </ul>
-        </div>
       </div>
     </section>
 
     <section id="research" class="section">
-      <h1 class="section-title">Research</h1>
       <div class="section-overview" id="research-overview">
+        <h1 class="section-title">Research</h1>
         <p>My research spans theoretical condensed matter physics and quantum field theory.</p>
         <p>In condensed matter physics, my work focuses on quantum many-body theory, topological quantum matter, and anomalous transport phenomena.</p>
         <p>In quantum field theory, I investigate the emergence of thermality and information-theoretic structures in causally restricted domains, as well as their connections to gravitation and quantum gravity.</p>
@@ -669,8 +223,7 @@
       </div>
 
       <div id="articles" class="research-panel" data-route="articles">
-          <h2 class="subsection-title">Articles</h2>
-          <p>Articles are listed in reverse chronological order.</p>
+          <h1 class="subsection-title">Articles</h1>
           <p class="author-order-note"><span class="author-order-star">*</span> Alphabetical author order.</p>
           <ul class="publication-list">
             <li>
@@ -754,49 +307,49 @@
       </div>
 
       <div id="presentations" class="research-panel" data-route="presentations">
-          <h2 class="subsection-title">Presentations</h2>
+          <h1 class="subsection-title">Presentations</h1>
           <ul class="talk-list">
             <li>
               <div class="item-title">Strange Metals and Black Holes: A Holographic Correspondence</div>
               <div>Research Day, Department of Physics, University of Houston, Houston, TX, USA.</div>
               <div class="item-meta">March 2026.</div>
-              <div class="item-links"><a href="talks/Poster_Research_Day__Gustavo_Valdivia_Mera.pdf" target="_blank">Poster PDF</a></div>
+              <div class="item-links"><a href="talks/Poster_Research_Day__Gustavo_Valdivia_Mera.pdf" target="_blank" rel="noopener">Poster PDF</a></div>
             </li>
 
             <li>
               <div class="item-title">Thermal Nature of the Causal Diamond Horizon</div>
               <div>TINKUY 2026: "Un Panorama de la F&iacute;sica Te&oacute;rica en el Per&uacute;", Lima, Peru.</div>
               <div class="item-meta">February 2026.</div>
-              <div class="item-links"><a href="talks/Thermal_Nature_of_the_Causal_Diamond_Horizon__TINKUY_2026.pdf" target="_blank">Slides PDF</a></div>
+              <div class="item-links"><a href="talks/Thermal_Nature_of_the_Causal_Diamond_Horizon__TINKUY_2026.pdf" target="_blank" rel="noopener">Slides PDF</a></div>
             </li>
 
             <li>
               <div class="item-title">Towards HBAR in the causal diamond near horizon</div>
               <div>IQSE Summer School on Quantum Science, Texas A&amp;M University, Casper, WY, USA.</div>
               <div class="item-meta">July 2025.</div>
-              <div class="item-links"><a href="talks/HBAR_SummerSchool.pdf" target="_blank">Slides PDF</a></div>
+              <div class="item-links"><a href="talks/HBAR_SummerSchool.pdf" target="_blank" rel="noopener">Slides PDF</a></div>
             </li>
 
             <li>
               <div class="item-title">Near-horizon (conformal) aspects of black holes and the universality (robustness) of HBAR entropy</div>
               <div>AMO/IQSE Seminar, Texas A&amp;M University, College Station, TX, USA.</div>
               <div class="item-meta">April 2025.</div>
-              <div class="item-links"><a href="talks/HBAR_Seminar.pdf" target="_blank">Slides PDF</a></div>
+              <div class="item-links"><a href="talks/HBAR_Seminar.pdf" target="_blank" rel="noopener">Slides PDF</a></div>
             </li>
 
             <li>
               <div class="item-title">Path integral derivation of the thermofield double state in causal diamonds</div>
               <div>APS Global Physics Summit, Anaheim, CA, USA.</div>
               <div class="item-meta">March 2025.</div>
-              <div class="item-links"><a href="talks/TFD_CausalDiamonds.pdf" target="_blank">Slides PDF</a></div>
+              <div class="item-links"><a href="talks/TFD_CausalDiamonds.pdf" target="_blank" rel="noopener">Slides PDF</a></div>
             </li>
           </ul>
       </div>
     </section>
 
     <section id="physics-resources" class="section">
-      <h1 class="section-title">Physics Resources</h1>
       <div class="section-overview" id="physics-resources-overview">
+        <h1 class="section-title">Physics Resources</h1>
         <p>A collection of study programs and lecture notes on selected topics in theoretical physics.</p>
         <ul class="overview-list">
           <li><a href="#study-programs">Study Programs</a><p>Structured programs for the systematic study of theoretical physics.</p></li>
@@ -804,7 +357,7 @@
         </ul>
       </div>
       <div id="study-programs" class="resource-panel" data-route="study-programs">
-        <h2 class="subsection-title">Study Programs</h2>
+        <h1 class="subsection-title">Study Programs</h1>
         <ul class="resource-list">
           <li>
             <div class="item-title">Introduction to Quantum Field Theory</div>
@@ -863,21 +416,21 @@
       </div>
 
       <div id="lecture-notes" class="resource-panel" data-route="lecture-notes">
-        <h2 class="subsection-title">Lecture Notes</h2>
+        <h1 class="subsection-title">Lecture Notes</h1>
         <p class="small">No lecture notes have been published yet.</p>
       </div>
     </section>
 
     <section id="the-real-world" class="section">
-      <h1 class="section-title">The Real World</h1>
       <div class="section-overview" id="the-real-world-overview">
+        <h1 class="section-title">The Real World</h1>
         <ul class="overview-list">
           <li><a href="#writings">Writings</a><p>Studies, essays, notes, and guides on various subjects.</p></li>
           <li><a href="#photographs">Photographs</a><p>Moments along the way.</p></li>
         </ul>
       </div>
       <div id="writings" class="elsewhere-panel" data-route="writings">
-        <h2 class="subsection-title">Writings</h2>
+        <h1 class="subsection-title">Writings</h1>
         <ul class="elsewhere-list">
           <li>
             <div class="item-title">A Map for Listening to Classical Music</div>
@@ -891,7 +444,7 @@
       </div>
 
       <div id="photographs" class="elsewhere-panel" data-route="photographs">
-        <h2 class="subsection-title">Photographs</h2>
+        <h1 class="subsection-title">Photographs</h1>
         <p>Moments along the way.</p>
         <div class="photo-gallery" aria-label="Personal photograph gallery">
           <figure class="gallery-entry">
@@ -955,7 +508,7 @@
         <p>
           Your browser does not support embedded PDFs.
           You can download the CV
-          <a href="Gustavo_Valdivia_Mera_CV.pdf" target="_blank">here</a>.
+          <a href="Gustavo_Valdivia_Mera_CV.pdf" target="_blank" rel="noopener">here</a>.
         </p>
       </iframe>
     </section>
@@ -1035,9 +588,8 @@
       }
       if (target !== current || window.location.hash !== '#' + target) {
         window.history.pushState(null, '', '#' + target);
-        const fromOverview = link.closest('.overview-list') !== null;
-        render(target, fromOverview);
-        if (window.matchMedia('(max-width: 620px)').matches && routes[target] !== target) {
+        render(target, true);
+        if (window.matchMedia('(max-width: 680px)').matches && routes[target] !== target) {
           document.getElementById('main-content').scrollIntoView({block:'start'});
         }
       }
