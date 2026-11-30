@@ -588,12 +588,13 @@
             <a class="nav-heading" href="#physics-resources" aria-expanded="true" aria-controls="nav-physics-resources">Physics Resources<span class="nav-chevron" aria-hidden="true"></span></a>
             <ul class="nav-children" id="nav-physics-resources">
               <li><a href="#study-programs">Study Programs</a></li>
+              <li><a href="#lecture-notes">Lecture Notes</a></li>
             </ul>
           </li>
           <li class="nav-group">
             <a class="nav-heading" href="#the-real-world" aria-expanded="true" aria-controls="nav-the-real-world">The Real World<span class="nav-chevron" aria-hidden="true"></span></a>
             <ul class="nav-children" id="nav-the-real-world">
-              <li><a href="#guides">Guides</a></li>
+              <li><a href="#writings">Writings</a></li>
               <li><a href="#photographs">Photographs</a></li>
             </ul>
           </li>
@@ -802,6 +803,7 @@
             <div class="section-overview" id="physics-resources-overview">
         <ul class="overview-list">
           <li><a href="#study-programs">Study Programs</a><p>Structured programs in theoretical physics.</p></li>
+          <li><a href="#lecture-notes">Lecture Notes</a><p>Lecture notes on theoretical physics.</p></li>
         </ul>
       </div>
       <div id="study-programs" class="resource-panel" data-route="study-programs">
@@ -829,8 +831,9 @@
         </ul>
       </div>
 
-      <!-- Add Lecture Notes to the sidebar and overview when material is published. -->
-      <div id="lecture-notes-panel" class="resource-panel" data-route="lecture-notes" hidden>
+      <div id="lecture-notes" class="resource-panel" data-route="lecture-notes">
+        <h2 class="subsection-title">Lecture Notes</h2>
+        <p class="small">No lecture notes have been published yet.</p>
       </div>
     </section>
 
@@ -842,12 +845,12 @@
 
             <div class="section-overview" id="the-real-world-overview">
         <ul class="overview-list">
-          <li><a href="#guides">Guides</a><p>A Map for Listening to Classical Music.</p></li>
+          <li><a href="#writings">Writings</a><p>Studies, essays, and guides on various subjects.</p></li>
           <li><a href="#photographs">Photographs</a><p>Personal and academic moments.</p></li>
         </ul>
       </div>
-      <div id="guides" class="elsewhere-panel" data-route="guides">
-        <h2 class="subsection-title">Guides</h2>
+      <div id="writings" class="elsewhere-panel" data-route="writings">
+        <h2 class="subsection-title">Writings</h2>
         <ul class="elsewhere-list">
           <li>
             <div class="item-title">A Map for Listening to Classical Music</div>
@@ -858,10 +861,6 @@
             </div>
           </li>
         </ul>
-      </div>
-
-      <!-- Add Studies & Essays to the sidebar and overview when material is published. -->
-      <div id="elsewhere-notes-essays-panel" class="elsewhere-panel" data-route="studies-essays" hidden>
       </div>
 
       <div id="photographs" class="elsewhere-panel" data-route="photographs">
@@ -941,8 +940,8 @@
   </footer>
 
   <script>
-    const routes = {"home":"home","research":"research","articles":"research","presentations":"research","physics-resources":"physics-resources","study-programs":"physics-resources","the-real-world":"the-real-world","guides":"the-real-world","photographs":"the-real-world","cv":"cv"};
-    const aliases = {'elsewhere':'the-real-world','lecture-notes':'physics-resources','elsewhere-guides-panel':'guides','elsewhere-photographs-panel':'photographs','elsewhere-notes-essays-panel':'the-real-world','articles-panel':'articles','presentations-panel':'presentations','study-programs-panel':'study-programs'};
+    const routes = {"home":"home","research":"research","articles":"research","presentations":"research","physics-resources":"physics-resources","study-programs":"physics-resources","lecture-notes":"physics-resources","the-real-world":"the-real-world","writings":"the-real-world","photographs":"the-real-world","cv":"cv"};
+    const aliases = {'elsewhere':'the-real-world','lecture-notes-panel':'lecture-notes','guides':'writings','elsewhere-guides-panel':'writings','elsewhere-photographs-panel':'photographs','elsewhere-notes-essays-panel':'writings','studies-essays':'writings','articles-panel':'articles','presentations-panel':'presentations','study-programs-panel':'study-programs'};
     const sections = [...document.querySelectorAll('main > .section')];
     const headings = [...document.querySelectorAll('.nav-heading')];
     const navLinks = [...document.querySelectorAll('.sidebar-nav a')];
