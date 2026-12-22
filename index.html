@@ -231,6 +231,19 @@ footer{max-width:980px;padding:14px 0 22px;}
 .resource-list>li,.resource-list>li:first-child,.resource-list>li:last-child{background:var(--surface);border-color:var(--border);}
 @media(max-width:720px){.header-inner{min-height:0;padding:13px 20px 10px;}.top-nav{gap:4px 15px;}.top-nav a{font-size:13px;}.home-name{font-size:1.9rem;}.profile-photo{box-shadow:none;}.distinctions-list li{font-size:14px;}}
 
+  
+/* Consistent list treatment across Research and Physics Resources. */
+.home-text .contact-list{margin:16px 0 0;}
+.home-text .link-row{margin-top:12px;}
+.author-order-inline{display:inline;margin-left:1em;color:var(--text-muted);}
+.resource-list{display:block;max-width:880px;}
+.resource-list>li,.resource-list>li:first-child,.resource-list>li:last-child{background:transparent;border:0;border-bottom:1px solid var(--border);border-radius:0;padding:13px 0;}
+.resource-list>li:first-child{padding-top:0;}
+.resource-list>li:last-child{border-bottom:0;}
+.resource-list>li .item-meta{font:14px/1.6 Arial,sans-serif;color:var(--text-muted);}
+.publication-list>li:first-child,.talk-list>li:first-child,.elsewhere-list>li:first-child{padding-top:0;}
+@media(max-width:480px){.author-order-inline{margin-left:.5em;}}
+
   </style>
 </head>
 
@@ -258,14 +271,10 @@ footer{max-width:980px;padding:14px 0 22px;}
             <a href="https://sites.google.com/nsm.uh.edu/qmb/home" target="_blank" rel="noopener">Hosur Group</a>,
             based in the Department of Physics and the Texas Center for Superconductivity.
           </p>
-
-          <h2 class="info-heading">Contact</h2>
-          <ul class="compact-list contact-list">
+          <ul class="compact-list contact-list" aria-label="Contact">
             <li>Personal Email: <a href="mailto:aremaividlav@gmail.com">aremaividlav@gmail.com</a></li>
             <li>Office: TcSUH, Room 310.</li>
           </ul>
-
-          <h2 class="info-heading links-heading">Links</h2>
           <div class="link-row" aria-label="Academic and professional links">
             <a href="https://www.linkedin.com/in/gvmphysics/" target="_blank" rel="noopener">LinkedIn</a>
             <a href="https://inspirehep.net/authors/2875122?ui-citation-summary=true" target="_blank" rel="noopener">INSPIRE-HEP</a>
@@ -303,9 +312,8 @@ footer{max-width:980px;padding:14px 0 22px;}
       <nav class="section-index" aria-label="On this page"><a href="#articles">Articles</a><a href="#presentations">Presentations</a></nav>
 
       <h2 class="disclosure-heading" id="toggle-articles">Articles</h2>
-        <p class="disclosure-description">Published articles and preprints.</p>
+        <p class="disclosure-description">Published articles and preprints. <span class="author-order-inline"><span class="author-order-star">*</span> Alphabetical author order.</span></p>
         <div id="articles" class="research-panel" data-route="articles">
-          <p class="author-order-note"><span class="author-order-star">*</span> Alphabetical author order.</p>
           <ul class="publication-list">
             <li>
               <div class="item-title"><span class="author-order-star">*</span> Thermodynamics and mechanical laws of causal-diamond horizons</div>
@@ -436,12 +444,11 @@ footer{max-width:980px;padding:14px 0 22px;}
       </div>
       <nav class="section-index" aria-label="On this page"><a href="#study-programs">Study Programs</a><a href="#lecture-notes">Lecture Notes</a></nav>
       <h2 class="disclosure-heading" id="toggle-study-programs">Study Programs</h2>
-        <p class="disclosure-description">Structured programs for the systematic study of theoretical physics.</p>
+        <p class="disclosure-description">Graduate-level programs for the systematic study of theoretical physics.</p>
         <div id="study-programs" class="resource-panel" data-route="study-programs">
         <ul class="resource-list">
           <li>
             <div class="item-title">Introduction to Quantum Field Theory</div>
-            <div>A Graduate-Level Scientific Study Program</div>
             <div class="item-meta">20 weeks &middot; 21 units &middot; 18 pages</div>
             <div class="item-links">
               <a href="study-programs/Introduction_to_Quantum_Field_Theory_A_Graduate_Level_Scientific_Study_Program.pdf" target="_blank" rel="noopener">PDF</a>
@@ -450,7 +457,6 @@ footer{max-width:980px;padding:14px 0 22px;}
 
           <li>
             <div class="item-title">Introduction to Conformal Field Theory</div>
-            <div>A Graduate-Level Scientific Study Program</div>
             <div class="item-meta">13 weeks &middot; 13 units &middot; 12 pages</div>
             <div class="item-links">
               <a href="study-programs/Introduction_to_Conformal_Field_Theory_A_Graduate_Level_Scientific_Study_Program.pdf" target="_blank" rel="noopener">PDF</a>
@@ -459,7 +465,6 @@ footer{max-width:980px;padding:14px 0 22px;}
 
           <li>
             <div class="item-title">Introduction to Supersymmetry</div>
-            <div>A Graduate-Level Scientific Study Program</div>
             <div class="item-meta">17 weeks &middot; 17 units &middot; 17 pages</div>
             <div class="item-links">
               <a href="study-programs/Introduction_to_Supersymmetry_A_Graduate_Level_Scientific_Study_Program.pdf" target="_blank" rel="noopener">PDF</a>
@@ -468,7 +473,6 @@ footer{max-width:980px;padding:14px 0 22px;}
 
           <li>
             <div class="item-title">Introduction to General Relativity</div>
-            <div>A Graduate-Level Scientific Study Program</div>
             <div class="item-meta">21 weeks &middot; 19 units &middot; 20 pages</div>
             <div class="item-links">
               <a href="study-programs/Introduction_to_General_Relativity_A_Graduate_Level_Scientific_Study_Program.pdf" target="_blank" rel="noopener">PDF</a>
@@ -477,7 +481,6 @@ footer{max-width:980px;padding:14px 0 22px;}
 
           <li>
             <div class="item-title">Introduction to String Theory</div>
-            <div>A Graduate-Level Scientific Study Program</div>
             <div class="item-meta">28 weeks &middot; 28 units &middot; 24 pages</div>
             <div class="item-links">
               <a href="study-programs/Introduction_to_String_Theory_A_Graduate_Level_Scientific_Study_Program.pdf" target="_blank" rel="noopener">PDF</a>
@@ -486,7 +489,6 @@ footer{max-width:980px;padding:14px 0 22px;}
 
           <li>
             <div class="item-title">Introduction to the AdS/CFT Correspondence</div>
-            <div>A Graduate-Level Scientific Study Program</div>
             <div class="item-meta">26 weeks &middot; 21 units &middot; 24 pages</div>
             <div class="item-links">
               <a href="study-programs/Introduction_to_the_AdS_CFT_Correspondence_A_Graduate_Level_Scientific_Study_Program.pdf" target="_blank" rel="noopener">PDF</a>
