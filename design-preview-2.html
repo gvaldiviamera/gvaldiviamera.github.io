@@ -213,6 +213,25 @@ footer{max-width:980px;padding:14px 0 22px;}
 @media(max-width:920px){.header-inner,.site-layout{padding-left:26px;padding-right:26px;}.home-layout{gap:28px;grid-template-columns:minmax(0,1fr) 200px;}.profile-photo{max-width:200px;}.top-nav{gap:14px;}}
 @media(max-width:720px){.header-inner{padding:14px 20px 9px;min-height:0;}.site-title{margin-bottom:10px;}.top-nav{gap:4px 14px;}.top-nav a{font-size:12px;}.site-layout{padding:0 20px;}.home-layout{grid-template-columns:1fr;gap:17px;padding:0 0 22px;}.profile-photo{max-width:145px;box-shadow:4px 4px 0 #e9e4da;}.home-name{font-size:1.9rem;}.section-title{font-size:1.8rem;}main{padding:24px 0 35px;}.section-index{margin:16px 0 20px;}.disclosure-heading,[data-route]{scroll-margin-top:15px;}footer{margin:0 20px;}}
 
+  
+/* Calm, neutral academic palette and single-column distinctions. */
+:root{--bg-main:#fafbfc;--bg-header:#fff;--text-main:#25292d;--text-muted:#58616a;--accent:#234d6e;--accent-hover:#16334a;--border:#dfe3e7;--surface:#fff;}
+.header-inner{justify-content:flex-start;min-height:58px;}
+.top-nav{gap:28px;}
+.top-nav a{color:#49545d;font-weight:500;font-size:14px;}
+.top-nav a[aria-current]{color:var(--accent);}
+.top-nav a[aria-current]::after{height:2px;}
+.home-layout{align-items:start;}
+.home-name{font-size:clamp(1.85rem,3vw,2.25rem);letter-spacing:-.03em;line-height:1.2;margin:0 0 14px;}
+.profile-photo{box-shadow:none;border:1px solid #dfe3e7;border-radius:3px;}
+.home-text>p,.section-overview>p{color:#3e4850;}
+.link-row a,.item-links a{border-bottom-color:#b3c3d0;}
+.distinctions-list{display:block;list-style:disc;padding-left:1.25em;}
+.distinctions-list li{font-size:15px;line-height:1.55;padding:0;margin:0 0 7px;border:none;}
+.distinctions-list li::marker{color:#647784;}
+.resource-list>li,.resource-list>li:first-child,.resource-list>li:last-child{background:var(--surface);border-color:var(--border);}
+@media(max-width:720px){.header-inner{min-height:0;padding:13px 20px 10px;}.top-nav{gap:4px 15px;}.top-nav a{font-size:13px;}.home-name{font-size:1.9rem;}.profile-photo{box-shadow:none;}.distinctions-list li{font-size:14px;}}
+
   </style>
 </head>
 
@@ -220,7 +239,6 @@ footer{max-width:980px;padding:14px 0 22px;}
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header>
     <div class="header-inner">
-      <div class="site-title"><a href="#home">Gustavo Valdivia-Mera</a></div>
       <nav class="top-nav" aria-label="Main navigation">
         <a href="#home">Home</a><a href="#research">Research</a><a href="#physics-resources">Physics Resources</a><a href="#the-real-world">The Real World</a><a href="#cv">CV</a>
       </nav>
@@ -235,7 +253,6 @@ footer{max-width:980px;padding:14px 0 22px;}
         <img src="images/Gus.jpg" class="profile-photo" alt="Gustavo Valdivia-Mera">
 
         <div class="home-text">
-          <div class="home-affiliation">Theoretical Physics · University of Houston</div>
           <h1 class="home-name">Gustavo Valdivia-Mera</h1>
           <p>
             I am a Ph.D. student in Physics at the University of Houston, currently working as a Research Assistant in the
@@ -613,7 +630,7 @@ footer{max-width:980px;padding:14px 0 22px;}
       }
     }
     document.addEventListener('click', event => {
-      const link = event.target.closest('.top-nav a, .section-index a, .site-title a');
+      const link = event.target.closest('.top-nav a, .section-index a');
       if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       const route = link.hash.slice(1);
       if (!Object.hasOwn(routes, route)) return;
