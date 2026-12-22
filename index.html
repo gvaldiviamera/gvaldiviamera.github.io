@@ -119,18 +119,15 @@
       .gallery-lightbox { padding: 16px; }
       .gallery-lightbox img { max-height: calc(100vh - 32px); max-width: calc(100vw - 32px); }
     }
+  
+    .home-name { font-size: clamp(1.55rem, 2.7vw, 1.95rem); font-weight: 400; line-height: 1.25; margin: 0 0 16px; }
+    .site-layout { min-height: calc(100vh - 65px); }
+    @media (max-width: 680px) { .site-layout { min-height: 0; } }
   </style>
 </head>
 
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header>
-    <div class="header-inner">
-      <div class="site-title"><a href="#home">Gustavo Valdivia-Mera</a></div>
-
-      
-    </div>
-  </header>
 
   <div class="site-layout">
     <aside class="sidebar">
@@ -172,6 +169,7 @@
         <img src="images/Gus.jpg" class="profile-photo" alt="Gustavo Valdivia-Mera">
 
         <div class="home-text">
+          <h1 class="home-name">Gustavo Valdivia-Mera</h1>
           <p>
             I am a Ph.D. student in Physics at the University of Houston, currently working as a Research Assistant in the
             <a href="https://sites.google.com/nsm.uh.edu/qmb/home" target="_blank" rel="noopener">Hosur Group</a>,
