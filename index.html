@@ -244,6 +244,25 @@ footer{max-width:980px;padding:14px 0 22px;}
 .publication-list>li:first-child,.talk-list>li:first-child,.elsewhere-list>li:first-child{padding-top:0;}
 @media(max-width:480px){.author-order-inline{margin-left:.5em;}}
 
+  
+/* One shared itemization system for all content lists. */
+main .content-list{display:block;list-style:disc outside;max-width:880px;margin:0;padding:0 0 0 1.25rem;}
+main .content-list>li,
+main .content-list>li:first-child,
+main .content-list>li:last-child{
+  display:list-item;background:transparent;border:0;border-radius:0;
+  margin:0 0 11px;padding:0;font-size:15px;line-height:1.55;
+}
+main .content-list>li:last-child{margin-bottom:0;}
+main .content-list>li::marker{color:#647784;font-size:.85em;}
+main .content-list>li .item-title{font-size:17px;line-height:1.4;margin-bottom:4px;}
+main .content-list>li .item-meta{font-size:14px;line-height:1.6;}
+main .content-list>li .item-links{margin-top:4px;}
+/* An entry with supporting metadata keeps slightly more vertical separation. */
+main .content-list>li:has(.item-title){margin-bottom:16px;}
+main .content-list>li:has(.item-title):last-child{margin-bottom:0;}
+@media(max-width:720px){main .content-list{padding-left:1.15rem;}main .content-list>li{font-size:14px;}main .content-list>li .item-title{font-size:16px;}}
+
   </style>
 </head>
 
@@ -285,7 +304,7 @@ footer{max-width:980px;padding:14px 0 22px;}
 
       <div class="academic-details">
           <h2 class="info-heading">Selected Academic Distinctions</h2>
-          <ul class="compact-list distinctions-list">
+          <ul class="compact-list distinctions-list content-list">
             <li>La Guerrera - The Elva Morua de Rodriguez Scholarship, University of Houston, 2026-2027.</li>
             <li>Student Ambassador, American Physical Society (APS), 2026-2027.</li>
             <li>Lydia Mendoza Fellowship, University of Houston, 2024–2026 and 2026–2027.</li>
@@ -297,7 +316,7 @@ footer{max-width:980px;padding:14px 0 22px;}
           </ul>
 
           <h2 class="info-heading links-heading">Teaching</h2>
-          <ul class="compact-list">
+          <ul class="compact-list content-list">
             <li>Teaching Assistant, University of Houston, 2023-2025. Quantum Mechanics; Quantum Mechanics II; Physics Laboratory.</li>
           </ul>
       </div>
@@ -314,7 +333,7 @@ footer{max-width:980px;padding:14px 0 22px;}
       <h2 class="disclosure-heading" id="toggle-articles">Articles</h2>
         <p class="disclosure-description">Published articles and preprints. <span class="author-order-inline"><span class="author-order-star">*</span> Alphabetical author order.</span></p>
         <div id="articles" class="research-panel" data-route="articles">
-          <ul class="publication-list">
+          <ul class="publication-list content-list">
             <li>
               <div class="item-title"><span class="author-order-star">*</span> Thermodynamics and mechanical laws of causal-diamond horizons</div>
               <div>Carlos R. Ord&oacute;&ntilde;ez and Gustavo Valdivia-Mera.</div>
@@ -397,7 +416,7 @@ footer{max-width:980px;padding:14px 0 22px;}
       <h2 class="disclosure-heading" id="toggle-presentations">Presentations</h2>
         <p class="disclosure-description">Seminars, conference talks, and posters.</p>
         <div id="presentations" class="research-panel" data-route="presentations">
-          <ul class="talk-list">
+          <ul class="talk-list content-list">
             <li>
               <div class="item-title">Strange Metals and Black Holes: A Holographic Correspondence</div>
               <div>Research Day, Department of Physics, University of Houston, Houston, TX, USA.</div>
@@ -446,7 +465,7 @@ footer{max-width:980px;padding:14px 0 22px;}
       <h2 class="disclosure-heading" id="toggle-study-programs">Study Programs</h2>
         <p class="disclosure-description">Graduate-level programs for the systematic study of theoretical physics.</p>
         <div id="study-programs" class="resource-panel" data-route="study-programs">
-        <ul class="resource-list">
+        <ul class="resource-list content-list">
           <li>
             <div class="item-title">Introduction to Quantum Field Theory</div>
             <div class="item-meta">20 weeks &middot; 21 units &middot; 18 pages</div>
@@ -513,7 +532,7 @@ footer{max-width:980px;padding:14px 0 22px;}
       <h2 class="disclosure-heading" id="toggle-writings">Writings</h2>
         <p class="disclosure-description">Studies, essays, notes, and guides on various subjects.</p>
         <div id="writings" class="elsewhere-panel" data-route="writings">
-        <ul class="elsewhere-list">
+        <ul class="elsewhere-list content-list">
           <li>
             <div class="item-title">A Map for Listening to Classical Music</div>
             <div>Works, periods, genres, performances, and routes for exploration.</div>
